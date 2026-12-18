@@ -503,6 +503,20 @@
                 </div>
             </div>
 
+            <div class="flex-container" data-sd-source="comfy">
+                <div class="flex1">
+                    <label for="sd_video_duration">视频时长 <small>(秒)</small></label>
+                    <input id="sd_video_duration" type="number" class="text_pole" min="1"
+                        step="1" value="{{video_duration}}" />
+                </div>
+
+                <div class="flex1">
+                    <label for="sd_video_scale">视频放大系数</label>
+                    <input id="sd_video_scale" type="number" class="text_pole" min="0.01"
+                        step="0.01" value="{{video_scale}}" />
+                </div>
+            </div>
+
             <div class="flex-container">
                 <div class="flex1" data-sd-source="extras,horde,auto,drawthings,novel,vlad,comfy,sdcpp">
                     <label for="sd_sampler" data-i18n="Sampling method">Sampling method</label>

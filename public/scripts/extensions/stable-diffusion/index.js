@@ -264,6 +264,8 @@ const defaultSettings = {
     vae: '',
     style_lora: '',
     character_lora: '',
+    video_duration: 10,
+    video_scale: 1.25,
     character_preset_1: '',
     character_preset_2: '',
     character_preset_3: '',
@@ -555,6 +557,8 @@ async function loadSettings() {
     $('#sd_clip_skip').val(extension_settings.sd.clip_skip);
     $('#sd_clip_skip_value').val(extension_settings.sd.clip_skip);
     $('#sd_seed').val(extension_settings.sd.seed);
+    $('#sd_video_duration').val(extension_settings.sd.video_duration);
+    $('#sd_video_scale').val(extension_settings.sd.video_scale);
     $('#sd_free_extend').prop('checked', extension_settings.sd.free_extend);
     $('#sd_wand_visible').prop('checked', extension_settings.sd.wand_visible);
     $('#sd_command_visible').prop('checked', extension_settings.sd.command_visible);
@@ -1037,6 +1041,28 @@ function onClipSkipInput() {
 
 function onSeedInput() {
     extension_settings.sd.seed = Number($('#sd_seed').val());
+    saveSettingsDebounced();
+}
+
+function onVideoDurationInput() {
+    const input = /** @type {HTMLInputElement} */ (document.getElementById('sd_video_duration'));
+    const duration = input.valueAsNumber;
+    if (!input.validity.valid || !Number.isSafeInteger(duration) || duration < 1) {
+        input.value = String(extension_settings.sd.video_duration);
+        return;
+    }
+    extension_settings.sd.video_duration = duration;
+    saveSettingsDebounced();
+}
+
+function onVideoScaleInput() {
+    const input = /** @type {HTMLInputElement} */ (document.getElementById('sd_video_scale'));
+    const scale = input.valueAsNumber;
+    if (!input.validity.valid || !Number.isFinite(scale) || scale < 0.01) {
+        input.value = String(extension_settings.sd.video_scale);
+        return;
+    }
+    extension_settings.sd.video_scale = scale;
     saveSettingsDebounced();
 }
 
@@ -4548,6 +4574,8 @@ async function generateComfyImage(prompt, negativePrompt, signal) {
         'scale',
         'width',
         'height',
+        'video_duration',
+        'video_scale',
     ];
     return generateComfyImageCommon(prompt, negativePrompt, signal, '/api/sd/comfy', placeholders, extension_settings.sd.comfy_url);
 }
@@ -4566,6 +4594,8 @@ async function generateComfyRunPodImage(prompt, negativePrompt, signal) {
         'scale',
         'width',
         'height',
+        'video_duration',
+        'video_scale',
     ];
 
     return generateComfyImageCommon(prompt, negativePrompt, signal, '/api/sd/comfyrunpod', placeholders, extension_settings.sd.comfy_runpod_url);
@@ -6047,6 +6077,8 @@ export async function init() {
     $('#sd_vae').on('change', onVaeChange);
     $('#sd_style_lora').on('change', onStyleLoraChange);
     $('#sd_character_lora').on('change', onCharacterLoraChange);
+    $('#sd_video_duration').on('change', onVideoDurationInput);
+    $('#sd_video_scale').on('change', onVideoScaleInput);
     $('#sd_sampler').on('change', onSamplerChange);
     $('#sd_resolution').on('change', onResolutionChange);
     $('#sd_scheduler').on('change', onSchedulerChange);
